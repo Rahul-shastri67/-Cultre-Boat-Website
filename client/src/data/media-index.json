@@ -1,0 +1,165 @@
+{
+  "/media/bts-1.jpg": {
+    "kind": "image",
+    "w": 7008,
+    "h": 4672,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/media/bts-2.jpg": {
+    "kind": "image",
+    "w": 900,
+    "h": 1600,
+    "variants": [
+      480
+    ]
+  },
+  "/media/bts-3.jpg": {
+    "kind": "image",
+    "w": 1066,
+    "h": 1600,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/media/fashion-photography.webp": {
+    "kind": "image",
+    "w": 737,
+    "h": 554,
+    "variants": [
+      480
+    ]
+  },
+  "/media/gur-organics.webp": {
+    "kind": "image",
+    "w": 892,
+    "h": 578,
+    "variants": [
+      480
+    ]
+  },
+  "/media/kalki.webp": {
+    "kind": "image",
+    "w": 1040,
+    "h": 674,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/media/mailer-1.webp": {
+    "kind": "image",
+    "w": 1625,
+    "h": 3083,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/media/mailer-2.webp": {
+    "kind": "image",
+    "w": 1223,
+    "h": 1363,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/media/mailer-3.webp": {
+    "kind": "image",
+    "w": 853,
+    "h": 1930,
+    "variants": [
+      480
+    ]
+  },
+  "/media/mailer-4.webp": {
+    "kind": "image",
+    "w": 1180,
+    "h": 2650,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/media/mailer-5.webp": {
+    "kind": "image",
+    "w": 1080,
+    "h": 3776,
+    "variants": [
+      480,
+      960
+    ]
+  },
+  "/media/mailer-6.webp": {
+    "kind": "image",
+    "w": 600,
+    "h": 2616,
+    "variants": [
+      480
+    ]
+  },
+  "/media/mailer-7.webp": {
+    "kind": "image",
+    "w": 1621,
+    "h": 2587,
+    "variants": [
+      480,
+      960,
+      1440
+    ]
+  },
+  "/media/print-1.webp": {
+    "kind": "image",
+    "w": 500,
+    "h": 700,
+    "variants": [
+      480
+    ]
+  },
+  "/media/print-2.webp": {
+    "kind": "image",
+    "w": 500,
+    "h": 700,
+    "variants": [
+      480
+    ]
+  },
+  "/media/product-photography.webp": {
+    "kind": "image",
+    "w": 800,
+    "h": 1200,
+    "variants": [
+      480
+    ]
+  },
+  "/media/traditional-fashion.webp": {
+    "kind": "image",
+    "w": 892,
+    "h": 578,
+    "variants": [
+      480
+    ]
+  },
+  "/media/visual-vocabulary-1.webp": {
+    "kind": "image",
+    "w": 600,
+    "h": 899,
+    "variants": [
+      480
+    ]
+  },
+  "/media/visual-vocabulary-2.webp": {
+    "kind": "image",
+    "w": 600,
+    "h": 899,
+    "variants": [
+      480
+    ]
+  }
+}

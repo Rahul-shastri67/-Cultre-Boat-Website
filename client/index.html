@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#10263E" />
+    <title>Cultre Boat | Creative Studio for Brand Strategy & Digital Creation</title>
+    <meta name="description" content="Cultre Boat is an independent creative studio in New Delhi: brand strategy, thoughtful design and digital storytelling for brands ready to make a mark." />
+    <link rel="preload" as="image" href="/brand/logo-wordmark-380.webp" type="image/webp" />
+    <style>
+      html{background:#10263E}
+      /* ---- Branded entrance: a coral current draws across, the wordmark rises out of the waterline, bubbles drift up, the panel lifts.
+         Pure CSS so it also plays if JavaScript is slow or fails. Never blocks input (pointer-events:none). ---- */
+      #boot{position:fixed;inset:0;z-index:200;background:#10263E;pointer-events:none;overflow:hidden;animation:boot-lift .7s cubic-bezier(.76,0,.24,1) 1s forwards}
+      #boot .bl{position:absolute;left:0;top:57%;width:100%;height:2px;background:#EE596D;transform:scaleX(0);transform-origin:left center;animation:boot-draw .8s cubic-bezier(.65,0,.35,1) .05s forwards}
+      #boot .bm{position:absolute;left:50%;top:57%;width:min(70vw,330px);transform:translate(-50%,-100%);padding-bottom:16px}
+      #boot .bm img{display:block;width:100%;height:auto;clip-path:inset(100% 0 0 0);transform:translateY(14px);animation:boot-rise .85s cubic-bezier(.22,1,.36,1) .35s forwards}
+      #boot .bb{position:absolute;top:57%;left:calc(50% + min(35vw,165px) + 4px);width:18px;height:21px;background:#EE596D;-webkit-mask:url(/brand/bubbles.png) center/contain no-repeat;mask:url(/brand/bubbles.png) center/contain no-repeat;opacity:0;animation:boot-bubbles 1s ease-out .75s forwards}
+      @keyframes boot-draw{to{transform:scaleX(1)}}
+      @keyframes boot-rise{to{clip-path:inset(0 0 0 0);transform:none}}
+      @keyframes boot-bubbles{0%{opacity:0;transform:translateY(0)}30%{opacity:.9}100%{opacity:0;transform:translateY(-70px)}}
+      @keyframes boot-lift{to{transform:translateY(-100%);visibility:hidden}}
+      html.no-intro #boot{display:none}
+      @media (prefers-reduced-motion:reduce){#boot{display:none}}
+    </style>
+    <script>
+      // Entrance plays once per browser session and is skipped for reduced motion.
+      // data-intro="1" tells the hero to wait for the lift; cleared after ~1.7s.
+      (function () {
+        var d = document.documentElement, skip = false;
+        try { skip = sessionStorage.getItem('cb-intro') === '1'; sessionStorage.setItem('cb-intro', '1'); } catch (e) {}
+        if (skip || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { d.classList.add('no-intro'); return; }
+        d.setAttribute('data-intro', '1');
+        setTimeout(function () { d.removeAttribute('data-intro'); }, 1700);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="boot" aria-hidden="true">
+      <div class="bl"></div>
+      <div class="bm"><img src="/brand/logo-wordmark-380.webp" width="380" height="129" alt="" /></div>
+      <div class="bb"></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

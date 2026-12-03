@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Design tokens ---------- */
+:root {
+  --pad: clamp(1.25rem, 5vw, 5rem);       /* page gutter */
+  --sec: clamp(4.5rem, 9vw, 8.5rem);      /* vertical rhythm between sections */
+}
+html { -webkit-text-size-adjust: 100%; position: relative; } /* non-static scroll container: required by framer-motion's useScroll({ target }) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { @apply bg-ivory text-midnight font-sans antialiased overflow-x-hidden; }
+::selection { background: #F26B7A; color: #10263E; }
+:focus-visible { outline: 2px solid #F26B7A; outline-offset: 3px; border-radius: 4px; }
+.on-dark :focus-visible, .bg-midnight :focus-visible, .bg-navy :focus-visible { outline-color: #fff; }
+
+@layer components {
+  /* Animated underline for text links */
+  .link-u { background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px; transition: background-size .45s cubic-bezier(.22,1,.36,1), color .3s; }
+  .link-u:hover, .link-u:focus-visible, .link-u[aria-current='page'] { background-size: 100% 1px; }
+  .btn svg { transition: transform .35s cubic-bezier(.22,1,.36,1); }
+  .btn:hover svg:last-child { transform: translateX(3px); }
+  .wrap { padding-inline: var(--pad); max-width: 1600px; margin-inline: auto; }
+  .sec { padding-block: var(--sec); }
+  /* Skip layout/paint of far-off sections until they approach the viewport (size is remembered once rendered) */
+  .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+  .sec-sm { padding-block: calc(var(--sec) * 0.6); }
+
+  /* Type scale (named t-* so they never collide with Tailwind's h-* height utilities) */
+  .t-hero { @apply font-display font-extrabold tracking-tight leading-[1]; font-size: clamp(2.4rem, 7.4vw, 7.5rem); }
+  .t-display { @apply font-display font-extrabold tracking-tight leading-[1]; font-size: clamp(3.5rem, 12vw, 9rem); }
+  .t-1 { @apply font-display font-extrabold tracking-tight leading-[1.06]; font-size: clamp(2.1rem, 5.6vw, 4.75rem); text-wrap: balance; }
+  .t-2 { @apply font-display font-bold tracking-tight leading-[1.15]; font-size: clamp(1.5rem, 3vw, 2.5rem); text-wrap: balance; }
+  .accent { @apply font-serif italic font-medium; }
+  .lede { font-size: clamp(1.05rem, 1.5vw, 1.3rem); @apply leading-relaxed max-w-[60ch]; }
+
+  .glass { @apply bg-white/10 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(16,38,62,0.25)]; }
+  .glass-light { @apply bg-white/60 backdrop-blur-xl border border-white/70 shadow-[0_8px_32px_rgba(16,38,62,0.12)]; }
+
+  /* Buttons: one shape, one height. Coral buttons use midnight text (white on coral is only 2.9:1). */
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-7 rounded-full font-display font-semibold text-[0.95rem] leading-none transition-colors duration-300 select-none; }
+  .btn-coral { @apply bg-coral text-midnight hover:bg-[#ff8592] active:bg-[#e2566a]; }
+  .btn-ghost { @apply border border-current hover:bg-white/10; }
+  .btn-outline { @apply border border-navy text-navy hover:bg-navy hover:text-white; }
+
+  .field { @apply w-full min-h-[48px] rounded-lg border border-navy/25 bg-white px-4 py-3 text-midnight placeholder:text-muted focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/30; }
+}
+
+@keyframes sway { 0%,100% { transform: rotate(0); } 25% { transform: rotate(7deg); } 75% { transform: rotate(-7deg); } }
+@keyframes float { 0%,100% { transform: translateY(0); opacity: .75; } 50% { transform: translateY(-10px); opacity: 1; } }
+@keyframes beam { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+.hover\:animate-sway { transform-origin: 50% 12%; }
+.hover\:animate-sway:hover, .group:hover .hover\:animate-sway { animation: sway 1.6s ease-in-out; }
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-beam { animation: beam 3.2s ease-in-out infinite; }
+
+.skeleton { background: linear-gradient(90deg, rgba(30,53,83,.08) 25%, rgba(30,53,83,.16) 50%, rgba(30,53,83,.08) 75%); background-size: 200% 100%; animation: shimmer 1.6s linear infinite; }
+
+/* ---------- Animation failsafe: if the animation chunk never loads, show everything ---------- */
+html.no-anim [style*="opacity: 0"] { opacity: 1 !important; }
+html.no-anim [style*="translate"], html.no-anim [style*="transform"] { transform: none !important; }
+html.no-anim [style*="clip-path"] { clip-path: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
