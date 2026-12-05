@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import { LazyMotion } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import App from './App.jsx';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/inter';
@@ -24,6 +25,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <LazyMotion features={loadFeatures} strict>
         <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <App />
+          <Analytics />
         </BrowserRouter>
       </LazyMotion>
     </HelmetProvider>
